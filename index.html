@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+<meta charset="UTF-8">
+<title>Orçamento de Obras</title>
+<style>
+  body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: #f5f6fa;
+    color: #2f3640;
+    margin: 0;
+    padding: 20px;
+  }
+
+  h2 {
+    text-align: center;
+    color: #192a56;
+    margin-bottom: 20px;
+    text-shadow: 1px 1px 2px #aaa;
+  }
+
+  #formContainer {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    margin-bottom: 20px;
+    flex-wrap: wrap;
+  }
+
+  input {
+    padding: 10px;
+    border-radius: 5px;
+    border: 1px solid #dcdde1;
+    width: 150px;
+    transition: 0.3s;
+  }
+
+  input:focus {
+    border-color: #273c75;
+    outline: none;
+    box-shadow: 0 0 5px #40739e;
+  }
+
+  button {
+    padding: 10px 15px;
+    border: none;
+    border-radius: 5px;
+    background: #44bd32;
+    color: white;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+  }
+
+  button:hover {
+    background: #4cd137;
+    transform: translateY(-2px);
+  }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    background: white;
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+  }
+
+  th, td {
+    padding: 12px;
+    text-align: center;
+  }
+
+  th {
+    background: #40739e;
+    color: white;
+  }
+
+  tr:nth-child(even) {
+    background: #f1f2f6;
+  }
+
+  #totalPrice {
+    text-align: right;
+    margin-top: 20px;
+    font-size: 1.3em;
+    font-weight: bold;
+    color: #e84118;
+  }
+</style>
+</head>
+<body>
+
+<h2>Orçamento de Obras</h2>
+<div id="formContainer">
+  <input type="text" id="materialName" placeholder="Nome do Material">
+  <input type="number" id="unitPrice" placeholder="Preço Unitário">
+  <input type="number" id="quantity" placeholder="Quantidade">
+  <button id="addMaterialBtn">Inserir Material</button>
+</div>
+
+<table id="materialsTable">
+  <thead>
+    <tr>
+      <th>ID</th>
+      <th>Material</th>
+      <th>Unitário</th>
+      <th>Quantidade</th>
+      <th>Total</th>
+    </tr>
+  </thead>
+  <tbody id="tableBody"></tbody>
+</table>
+
+<div id="totalPrice">Preço Final: R$ 0,00</div>
+
+<script>
+let materialId = 1;
+let totalPrice = 0;
+
+document.getElementById('addMaterialBtn').addEventListener('click', () => {
+    const name = document.getElementById('materialName').value;
+    const unit = parseFloat(document.getElementById('unitPrice').value);
+    const qty = parseFloat(document.getElementById('quantity').value);
+
+    if(!name || isNaN(unit) || isNaN(qty)) {
+        alert("Preencha todos os campos corretamente!");
+        return;
+    }
+
+    const total = unit * qty;
+    totalPrice += total;
+
+    const row = document.createElement('tr');
+    row.id = `materialRow${materialId}`;
+    row.innerHTML = `
+      <td id="materialId${materialId}">${materialId}</td>
+      <td id="materialName${materialId}">${name}</td>
+      <td id="unitPrice${materialId}">${unit.toFixed(2)}</td>
+      <td id="quantity${materialId}">${qty}</td>
+      <td id="total${materialId}">${total.toFixed(2)}</td>
+    `;
+
+    document.getElementById('tableBody').appendChild(row);
+    document.getElementById('totalPrice').innerText = `Preço Final: R$ ${totalPrice.toFixed(2)}`;
+
+    materialId++;
+    document.getElementById('materialName').value = '';
+    document.getElementById('unitPrice').value = '';
+    document.getElementById('quantity').value = '';
+});
+</script>
+</body>
+</html>
